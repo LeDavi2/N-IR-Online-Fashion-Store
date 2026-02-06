@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NØIR - Shipping Information</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .shipping-hero {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6)),
+                        url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1600');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            color: white;
+            margin-bottom: 40px;
+        }
+        .shipping-method {
+            background: #2d2d2d;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+            border: 2px solid #444;
+        }
+        .shipping-method:hover {
+            transform: translateY(-5px);
+            border-color: #00bcd4;
+        }
+        .method-icon {
+            width: 60px;
+            height: 60px;
+            background: #00bcd4;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            border: 2px solid white;
+        }
+        .shipping-table {
+            background: #2d2d2d;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid #444;
+        }
+        .tracking-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        .tracking-step::after {
+            content: '';
+            position: absolute;
+            left: 25px;
+            top: 50px;
+            bottom: -30px;
+            width: 2px;
+            background: #666;
+            z-index: 1;
+        }
+        .tracking-step:last-child::after {
+            display: none;
+        }
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: #00bcd4;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            position: relative;
+            z-index: 2;
+            font-weight: bold;
+            color: #ffffff;
+            border: 2px solid white;
+        }
+        .step-content {
+            flex: 1;
+        }
+        .calculator-box {
+            background: #2d2d2d;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 30px;
+            border: 2px solid #444;
+        }
+        .calculator-result {
+            background: #333;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            display: none;
+            border: 1px solid #555;
+            color: #ffffff;
+        }
+        .country-flag {
+            width: 30px;
+            height: 20px;
+            margin-right: 10px;
+            border-radius: 2px;
+            border: 1px solid #666;
+        }
+        .shipping-alert {
+            border-left: 4px solid #ffc107;
+            padding-left: 15px;
+            background: #2d2d2d;
+            padding: 20px;
+            border-radius: 5px;
+            color: #ffffff;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .text-muted {
+            color: #cccccc !important;
+        }
+        .accordion-button.bg-dark {
+            background-color: #2d2d2d !important;
+            color: #ffffff !important;
+        }
+        .accordion-button:not(.collapsed) {
+            background-color: #3a3a3a !important;
+            color: #ffffff !important;
+        }
+        .accordion-body {
+            background-color: #2d2d2d;
+            color: #ffffff;
+        }
+        .alert-dark {
+            background-color: #2d2d2d;
+            color: #ffffff;
+            border: 2px solid #444;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4" href="index.html">NØIR</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="men.html">Men</a></li>
+                    <li class="nav-item"><a class="nav-link" href="women.html">Women</a></li>
+                    <li class="nav-item"><a class="nav-link" href="children.html">Children</a></li>
+                    <li class="nav-item"><a class="nav-link" href="accessories.html">Accessories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cart.html">Cart</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="shipping.html">Shipping</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main style="padding-top: 76px;">
+        <section class="shipping-hero">
+            <div class="container text-center">
+                <h1 class="display-3 fw-bold mb-4">Shipping Information</h1>
+                <p class="lead fs-4">Fast, reliable, and global delivery services</p>
+            </div>
+        </section>
+
+        <section class="py-4">
+            <div class="container">
+                <div class="row mb-5">
+                    <div class="col-12">
+                        <h2 class="text-center mb-5">Shipping Methods</h2>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="shipping-method text-center">
+                            <div class="method-icon mx-auto">
+                                <i class="fas fa-truck fa-2x text-white"></i>
+                            </div>
+                            <h4>Standard Shipping</h4>
+                            <p class="text-muted">5-10 business days</p>
+                            <h5 class="text-highlight">$15.00</h5>
+                            <p>Perfect for regular orders with no rush delivery needs.</p>
+                            <ul class="text-start small">
+                                <li>Trackable package</li>
+                                <li>Insurance included</li>
+                                <li>Standard customs clearance</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="shipping-method text-center">
+                            <div class="method-icon mx-auto">
+                                <i class="fas fa-shipping-fast fa-2x text-white"></i>
+                            </div>
+                            <h4>Express Shipping</h4>
+                            <p class="text-muted">2-4 business days</p>
+                            <h5 class="text-highlight">$30.00</h5>
+                            <p>Priority handling for faster delivery worldwide.</p>
+                            <ul class="text-start small">
+                                <li>Priority tracking</li>
+                                <li>Premium insurance</li>
+                                <li>Expedited customs</li>
+                                <li>Signature required</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="shipping-method text-center">
+                            <div class="method-icon mx-auto">
+                                <i class="fas fa-plane fa-2x text-white"></i>
+                            </div>
+                            <h4>Overnight Shipping</h4>
+                            <p class="text-muted">1-2 business days</p>
+                            <h5 class="text-highlight">$50.00</h5>
+                            <p>Emergency or last-minute delivery needs.</p>
+                            <ul class="text-start small">
+                                <li>Real-time tracking</li>
+                                <li>Full insurance coverage</li>
+                                <li>Priority customs clearance</li>
+                                <li>Guaranteed delivery</li>
+                                <li>24/7 support</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-5">
+                    <div class="col-12">
+                        <div class="alert alert-dark text-center py-4">
+                            <h3 class="mb-3"><i class="fas fa-gift me-2"></i>Free Standard Shipping</h3>
+                            <p class="mb-0 fs-5">On all orders over <strong class="text-highlight">$200</strong> worldwide</p>
+                            <p class="text-muted mb-0">Automatically applied at checkout</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-5">
+                    <div class="col-12">
+                        <h2 class="mb-4">International Shipping Rates</h2>
+                        <div class="shipping-table">
+                            <div class="table-responsive">
+                                <table class="table table-dark table-hover mb-0">
+                                    <thead class="bg-secondary">
+                                        <tr>
+                                            <th>Region/Country</th>
+                                            <th>Standard</th>
+                                            <th>Express</th>
+                                            <th>Overnight</th>
+                                            <th>Estimated Delivery</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="country-flag" style="background: #00247d;"></div>
+                                                    Mauritius (Domestic)
+                                                </div>
+                                            </td>
+                                            <td>Free over $50</td>
+                                            <td>$10</td>
+                                            <td>$25</td>
+                                            <td>1-3 days</td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="country-flag" style="background: #0033a0;"></div>
+                                                    United States
+                                                </div>
+                                            </td>
+                                            <td>$20</td>
+                                            <td>$40</td>
+                                            <td>$75</td>
+                                            <td>5-10 days</td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="country-flag" style="background: #00247d;"></div>
+                                                    United Kingdom
+                                                </div>
+                                            </td>
+                                            <td>$18</td>
+                                            <td>$35</td>
+                                            <td>$70</td>
+                                            <td>4-8 days</td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="country-flag" style="background: #0055a4;"></div>
+                                                    European Union
+                                                </div>
+                                            </td>
+                                            <td>$15</td>
+                                            <td>$30</td>
+                                            <td>$65</td>
+                                            <td>3-7 days</td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="country-flag" style="background: #ff0000;"></div>
+                                                    Asia & Pacific
+                                                </div>
+                                            </td>
+                                            <td>$25</td>
+                                            <td>$45</td>
+                                            <td>$85</td>
+                                            <td>6-12 days</td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="country-flag" style="background: #008751;"></div>
+                                                    Rest of World
+                                                </div>
+                                            </td>
+                                            <td>$30</td>
+                                            <td>$55</td>
+                                            <td>$95</td>
+                                            <td>7-14 days</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <p class="text-muted mt-2"><small>*Delivery times are estimates and may vary due to customs processing.</small></p>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="calculator-box">
+                            <h3 class="mb-4">Shipping Calculator</h3>
+                            <p>Estimate shipping costs for your order:</p>
+                            <div class="mb-3">
+                                <label for="calcCountry" class="form-label">Destination Country</label>
+                                <select class="form-select form-control-custom" id="calcCountry">
+                                    <option value="MU">Mauritius</option>
+                                    <option value="US">United States</option>
+                                    <option value="UK">United Kingdom</option>
+                                    <option value="EU">European Union</option>
+                                    <option value="AS">Asia & Pacific</option>
+                                    <option value="ROW">Rest of World</option>
+                                </select>
+                            </div>
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="calcWeight" class="form-label">Package Weight (kg)</label>
+                                    <input type="number" class="form-control form-control-custom" id="calcWeight" value="1" min="0.1" step="0.1">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="calcValue" class="form-label">Order Value ($)</label>
+                                    <input type="number" class="form-control form-control-custom" id="calcValue" value="100" min="0">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Shipping Method</label>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="calcMethod" id="calcStandard" value="standard" checked>
+                                    <label class="form-check-label" for="calcStandard">Standard Shipping</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="calcMethod" id="calcExpress" value="express">
+                                    <label class="form-check-label" for="calcExpress">Express Shipping</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="calcMethod" id="calcOvernight" value="overnight">
+                                    <label class="form-check-label" for="calcOvernight">Overnight Shipping</label>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline-light w-100" onclick="calculateShippingCost()">
+                                <i class="fas fa-calculator me-2"></i>Calculate Shipping
+                            </button>
+                            <div class="calculator-result" id="calcResult">
+                                <h5>Estimated Shipping Cost: <span id="calcCost" class="text-highlight">$0.00</span></h5>
+                                <p class="mb-1" id="calcDelivery"></p>
+                                <p class="mb-0 text-muted small" id="calcNotes"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <h3 class="mb-4">Order Tracking</h3>
+                        <p>Track your package every step of the way:</p>
+                        <div class="tracking-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h5>Order Processed</h5>
+                                <p class="text-muted mb-0">Your order is confirmed and being prepared for shipment.</p>
+                            </div>
+                        </div>
+                        <div class="tracking-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h5>Shipped</h5>
+                                <p class="text-muted mb-0">Package has been picked up by carrier and is in transit.</p>
+                            </div>
+                        </div>
+                        <div class="tracking-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h5>In Transit</h5>
+                                <p class="text-muted mb-0">Package is moving through the carrier network.</p>
+                            </div>
+                        </div>
+                        <div class="tracking-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h5>Out for Delivery</h5>
+                                <p class="text-muted mb-0">Package is with your local carrier for final delivery.</p>
+                            </div>
+                        </div>
+                        <div class="tracking-step">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <h5>Delivered</h5>
+                                <p class="text-muted mb-0">Package has been delivered to your address.</p>
+                            </div>
+                        </div>
+                        <div class="mt-5">
+                            <h4 class="mb-3">Track Your Order</h4>
+                            <div class="input-group">
+                                <input type="text" class="form-control form-control-custom" id="trackingNumber" placeholder="Enter tracking number">
+                                <button class="btn btn-outline-light" onclick="trackOrder()">
+                                    <i class="fas fa-search me-1"></i>Track
+                                </button>
+                            </div>
+                            <div class="mt-2" id="trackingResult"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-5">
+                    <div class="col-md-6">
+                        <div class="shipping-alert">
+                            <h5><i class="fas fa-exclamation-triangle me-2"></i>Important Notes</h5>
+                            <ul class="mb-0">
+                                <li>Delivery times are estimates, not guarantees</li>
+                                <li>Customs fees may apply for international orders</li>
+                                <li>Signature may be required for delivery</li>
+                                <li>Orders are processed Monday-Friday, excluding holidays</li>
+                                <li>Contact us for bulk or commercial shipping rates</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card card-custom">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="fas fa-question-circle me-2"></i>Shipping FAQ</h5>
+                                <div class="accordion accordion-flush" id="shippingFAQ">
+                                    <div class="accordion-item">
+                                        <h6 class="accordion-header">
+                                            <button class="accordion-button bg-dark text-white" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                                Do you ship internationally?
+                                            </button>
+                                        </h6>
+                                        <div id="faq1" class="accordion-collapse collapse show">
+                                            <div class="accordion-body">
+                                                Yes, we ship to over 100 countries worldwide. See rates above.
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="accordion-item">
+                                        <h6 class="accordion-header">
+                                            <button class="accordion-button collapsed bg-dark text-white" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                                What if my order is delayed?
+                                            </button>
+                                        </h6>
+                                        <div id="faq2" class="accordion-collapse collapse">
+                                            <div class="accordion-body">
+                                                Contact our support team with your tracking number for assistance.
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="accordion-item">
+                                        <h6 class="accordion-header">
+                                            <button class="accordion-button collapsed bg-dark text-white" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                                Are there customs fees?
+                                            </button>
+                                        </h6>
+                                        <div id="faq3" class="accordion-collapse collapse">
+                                            <div class="accordion-body">
+                                                Customs fees may apply depending on your country. These are the responsibility of the customer.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="faq.html" class="btn btn-sm btn-outline-light mt-3">View All FAQs</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-black text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Shipping Information</h5>
+                    <p>Global delivery with care and precision</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Need Help?</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="contact.html" class="text-white">Contact Shipping Support</a></li>
+                        <li><a href="faq.html" class="text-white">Shipping FAQs</a></li>
+                        <li><a href="returns.html" class="text-white">Returns & Exchanges</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Carrier Partners</h5>
+                    <div class="d-flex flex-wrap gap-3 mt-2">
+                        <span class="badge bg-secondary">DHL</span>
+                        <span class="badge bg-secondary">FedEx</span>
+                        <span class="badge bg-secondary">UPS</span>
+                        <span class="badge bg-secondary">Mauritius Post</span>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-white my-4">
+            <div class="text-center">
+                <p>© 2026 NØIR. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const shippingRates = {
+            'MU': { standard: 0, express: 10, overnight: 25, delivery: '1-3 business days' },
+            'US': { standard: 20, express: 40, overnight: 75, delivery: '5-10 business days' },
+            'UK': { standard: 18, express: 35, overnight: 70, delivery: '4-8 business days' },
+            'EU': { standard: 15, express: 30, overnight: 65, delivery: '3-7 business days' },
+            'AS': { standard: 25, express: 45, overnight: 85, delivery: '6-12 business days' },
+            'ROW': { standard: 30, express: 55, overnight: 95, delivery: '7-14 business days' }
+        };
+
+        function calculateShippingCost() {
+            const country = document.getElementById('calcCountry').value;
+            const weight = parseFloat(document.getElementById('calcWeight').value) || 1;
+            const orderValue = parseFloat(document.getElementById('calcValue').value) || 100;
+            const method = document.querySelector('input[name="calcMethod"]:checked')?.value || 'standard';
+
+            if (!country) {
+                document.getElementById('calcResult').style.display = 'none';
+                return;
+            }
+
+            const rates = shippingRates[country] || shippingRates['ROW'];
+            let baseCost = rates[method];
+
+            if (weight > 5) {
+                baseCost += (weight - 5) * 2;
+            }
+
+            if (orderValue >= 200 && method === 'standard') {
+                baseCost = 0;
+            }
+
+            if (country === 'MU' && orderValue >= 50 && method === 'standard') {
+                baseCost = 0;
+            }
+
+            let deliveryDays = rates.delivery;
+            if (method === 'express') {
+                const [min, max] = deliveryDays.split('-').map(n => parseInt(n));
+                deliveryDays = `${min}-${max - 2} business days`;
+            } else if (method === 'overnight') {
+                deliveryDays = '1-2 business days';
+            }
+
+            const resultDiv = document.getElementById('calcResult');
+            const costSpan = document.getElementById('calcCost');
+            const deliveryP = document.getElementById('calcDelivery');
+            const notesP = document.getElementById('calcNotes');
+
+            costSpan.textContent = '$' + baseCost.toFixed(2);
+            deliveryP.textContent = `Estimated delivery: ${deliveryDays}`;
+
+            let notes = [];
+            if (orderValue >= 200 && method === 'standard') {
+                notes.push('Free shipping applied (order over $200)');
+            }
+            if (country === 'MU' && orderValue >= 50 && method === 'standard' && baseCost === 0) {
+                notes.push('Free domestic shipping (order over $50)');
+            }
+            if (weight > 5) {
+                notes.push('Additional weight charge applied');
+            }
+
+            notesP.textContent = notes.length ? notes.join(' • ') : 'No additional charges';
+            resultDiv.style.display = 'block';
+        }
+
+        function trackOrder() {
+            const trackingNumber = document.getElementById('trackingNumber').value.trim();
+            const resultDiv = document.getElementById('trackingResult');
+
+            if (!trackingNumber) {
+                resultDiv.innerHTML = '<div class="alert alert-warning">Please enter a tracking number</div>';
+                return;
+            }
+
+            resultDiv.innerHTML = '<div class="alert alert-info">Looking up tracking information...</div>';
+
+            setTimeout(() => {
+                const demoStatuses = [
+                    { status: 'Order Processed', location: 'Mauritius Warehouse', date: '2 days ago' },
+                    { status: 'In Transit', location: 'Dubai Hub', date: '1 day ago' },
+                    { status: 'Customs Clearance', location: 'Destination Country', date: 'Today' }
+                ];
+
+                let html = '<div class="alert alert-success">';
+                html += `<h6>Tracking Number: ${trackingNumber}</h6>`;
+                html += '<div class="mt-3">';
+
+                demoStatuses.forEach((status, index) => {
+                    html += `<div class="mb-2 ${index === demoStatuses.length - 1 ? 'text-highlight fw-bold' : ''}">`;
+                    html += `<i class="fas fa-${index === demoStatuses.length - 1 ? 'circle' : 'check-circle'} me-2"></i>`;
+                    html += `${status.status} - ${status.location} <small class="text-muted">(${status.date})</small>`;
+                    html += '</div>';
+                });
+
+                html += '</div>';
+                html += '<p class="mt-2 mb-0 small">Estimated delivery: 2-3 business days</p>';
+                html += '</div>';
+
+                resultDiv.innerHTML = html;
+            }, 1000);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            calculateShippingCost();
+
+            document.getElementById('calcCountry').addEventListener('change', calculateShippingCost);
+            document.getElementById('calcWeight').addEventListener('input', calculateShippingCost);
+            document.getElementById('calcValue').addEventListener('input', calculateShippingCost);
+            document.querySelectorAll('input[name="calcMethod"]').forEach(radio => {
+                radio.addEventListener('change', calculateShippingCost);
+            });
+
+            document.getElementById('trackingNumber').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    trackOrder();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

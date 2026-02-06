@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>NØIR - Size & Style Calculator</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.2/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" type="text/css" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .calculator {
+      max-width: 400px;
+      margin: 0 auto;
+      background: #333;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.1);
+    }
+    .calculator-display {
+      background: #222;
+      color: white;
+      font-size: 2rem;
+      text-align: right;
+      padding: 20px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+      min-height: 80px;
+      word-break: break-all;
+      overflow: hidden;
+    }
+    .calculator-buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .calculator-btn {
+      padding: 20px;
+      font-size: 1.2rem;
+      border: none;
+      background: #444;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .calculator-btn:hover {
+      background: #555;
+    }
+    .calculator-btn.operator {
+      background: #666;
+    }
+    .calculator-btn.equals {
+      background: #0066cc;
+      grid-column: span 2;
+    }
+    .calculator-btn.clear {
+      background: #cc3300;
+    }
+    .fashion-section {
+      background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+      background-size: cover;
+      background-position: center;
+      padding: 60px 0;
+      margin-top: 30px;
+      border-radius: 10px;
+    }
+    .fashion-card {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .table-img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 5px;
+      border: 2px solid #444;
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="index.html">NØIR</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="size-calculator.html">Size Calculator</a></li>
+        <li class="nav-item"><a class="nav-link" href="men.html">Men</a></li>
+        <li class="nav-item"><a class="nav-link" href="women.html">Women</a></li>
+        <li class="nav-item"><a class="nav-link" href="children.html">Children</a></li>
+        <li class="nav-item"><a class="nav-link" href="accessories.html">Accessories</a></li>
+        <li class="nav-item"><a class="nav-link" href="wishlist.html">Wishlist</a></li>
+        <li class="nav-item"><a class="nav-link" href="cart.html">Cart</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="py-5" style="margin-top: 76px;">
+<div class="container mt-5">
+  <h1 class="text-center">NØIR Size & Style Calculator</h1>
+  <p class="text-center text-muted">Calculate measurements, fabric requirements, and styling budgets for your perfect look</p>
+  
+  <div class="fashion-section mt-4">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="fashion-card">
+          <h3 class="text-center mb-4"><i class="fas fa-calculator me-2"></i>Fashion Calculator</h3>
+          
+          <div class="calculator">
+            <div class="calculator-display" id="display">0</div>
+            <div class="calculator-buttons">
+              <button class="calculator-btn clear" onclick="clearDisplay()">C</button>
+              <button class="calculator-btn clear" onclick="deleteLast()">⌫</button>
+              <button class="calculator-btn operator" onclick="appendOperator('/')">/</button>
+              <button class="calculator-btn operator" onclick="appendOperator('*')">×</button>
+              
+              <button class="calculator-btn" onclick="appendNumber('7')">7</button>
+              <button class="calculator-btn" onclick="appendNumber('8')">8</button>
+              <button class="calculator-btn" onclick="appendNumber('9')">9</button>
+              <button class="calculator-btn operator" onclick="appendOperator('-')">-</button>
+              
+              <button class="calculator-btn" onclick="appendNumber('4')">4</button>
+              <button class="calculator-btn" onclick="appendNumber('5')">5</button>
+              <button class="calculator-btn" onclick="appendNumber('6')">6</button>
+              <button class="calculator-btn operator" onclick="appendOperator('+')">+</button>
+              
+              <button class="calculator-btn" onclick="appendNumber('1')">1</button>
+              <button class="calculator-btn" onclick="appendNumber('2')">2</button>
+              <button class="calculator-btn" onclick="appendNumber('3')">3</button>
+              <button class="calculator-btn equals" onclick="calculateResult()">=</button>
+              
+              <button class="calculator-btn" onclick="appendNumber('0')" style="grid-column: span 2;">0</button>
+              <button class="calculator-btn" onclick="appendDecimal()">.</button>
+            </div>
+          </div>
+          
+          <div class="mt-4 text-center">
+            <p class="text-muted">Use this calculator for:</p>
+            <div class="row">
+              <div class="col-md-4">
+                <i class="fas fa-ruler-combined fa-2x mb-2"></i>
+                <p>Size conversions</p>
+              </div>
+              <div class="col-md-4">
+                <i class="fas fa-money-bill-wave fa-2x mb-2"></i>
+                <p>Budget planning</p>
+              </div>
+              <div class="col-md-4">
+                <i class="fas fa-percentage fa-2x mb-2"></i>
+                <p>Discount calculations</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="row mt-5">
+    <div class="col-lg-6">
+      <div class="bg-dark p-4 rounded">
+        <h4><i class="fas fa-list-ol me-2"></i>How to Use for Fashion</h4>
+        <ol class="mt-3">
+          <li>Measure your size in centimeters</li>
+          <li>Convert to international sizes
+            <ul class="mt-2">
+              <li>US sizes: cm ÷ 2.54</li>
+              <li>EU sizes: cm + 10</li>
+              <li>UK sizes: cm ÷ 2.54 - 6</li>
+            </ul>
+          </li>
+          <li>Calculate fabric requirements</li>
+          <li>Add tax and shipping costs</li>
+          <li>Apply discount codes</li>
+        </ol>
+      </div>
+    </div>
+    
+    <div class="col-lg-6">
+      <div class="bg-dark p-4 rounded">
+        <h4><i class="fas fa-list-ul me-2"></i>Fashion Categories</h4>
+        <ul class="mt-3">
+          <li>Measurement Tools
+            <ul>
+              <li>Chest/Bust calculator</li>
+              <li>Waist/Hip converter</li>
+              <li>Sleeve length estimator</li>
+              <li>Inseam measurement tool</li>
+            </ul>
+          </li>
+          <li>Budget Planning
+            <ul>
+              <li>Outfit cost calculator</li>
+              <li>Accessory budget</li>
+              <li>Alteration costs</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  
+  <div class="mt-5">
+    <h4 class="text-center mb-4"><i class="fas fa-table me-2"></i>International Size Conversion Table</h4>
+    <table class="table table-bordered table-dark table-hover">
+      <thead class="bg-secondary">
+        <tr>
+          <th rowspan="2">Measurement (cm)</th>
+          <th colspan="4">International Sizes</th>
+          <th rowspan="2">Recommended Fit</th>
+        </tr>
+        <tr>
+          <th>US</th>
+          <th>UK</th>
+          <th>EU</th>
+          <th>Japan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>88-92</strong></td>
+          <td>34</td>
+          <td>34</td>
+          <td>44</td>
+          <td>S</td>
+          <td>Slim Fit</td>
+        </tr>
+        <tr>
+          <td><strong>93-97</strong></td>
+          <td>36</td>
+          <td>36</td>
+          <td>46</td>
+          <td>M</td>
+          <td>Regular Fit</td>
+        </tr>
+        <tr>
+          <td><strong>98-102</strong></td>
+          <td>38</td>
+          <td>38</td>
+          <td>48</td>
+          <td>L</td>
+          <td>Classic Fit</td>
+        </tr>
+        <tr>
+          <td><strong>103-107</strong></td>
+          <td>40</td>
+          <td>40</td>
+          <td>50</td>
+          <td>XL</td>
+          <td>Relaxed Fit</td>
+        </tr>
+        <tr>
+          <td><strong>108-112</strong></td>
+          <td>42</td>
+          <td>42</td>
+          <td>52</td>
+          <td>XXL</td>
+          <td>Comfort Fit</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  
+  <div class="mt-5">
+    <h4 class="text-center mb-4"><i class="fas fa-images me-2"></i>Fabric & Style Reference</h4>
+    <table class="table table-bordered table-dark">
+      <thead class="bg-secondary">
+        <tr>
+          <th>Style</th>
+          <th>Image</th>
+          <th>Fabric Type</th>
+          <th>Yards Required</th>
+          <th>Price per Yard</th>
+          <th>Total Cost</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Classic Suit</td>
+          <td><img src="https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" class="table-img" alt="Classic men's suit in black"></td>
+          <td>Wool</td>
+          <td>3.5</td>
+          <td>$45</td>
+          <td>$157.50</td>
+        </tr>
+        <tr>
+          <td>Evening Gown</td>
+          <td><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" class="table-img" alt="Elegant black evening gown"></td>
+          <td>Silk</td>
+          <td>5.0</td>
+          <td>$65</td>
+          <td>$325.00</td>
+        </tr>
+        <tr>
+          <td>Casual Blazer</td>
+          <td><img src="https://images.unsplash.com/photo-1520006403909-838d6b92c22e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" class="table-img" alt="Casual blazer for men"></td>
+          <td>Linen</td>
+          <td>2.5</td>
+          <td>$28</td>
+          <td>$70.00</td>
+        </tr>
+        <tr>
+          <td>Winter Coat</td>
+          <td><img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" class="table-img" alt="Warm winter coat in black"></td>
+          <td>Cashmere</td>
+          <td>4.0</td>
+          <td>$85</td>
+          <td>$340.00</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</main>
+
+<footer class="bg-dark text-white py-4">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <h5>NØIR Tools</h5>
+        <p>Useful calculators for fashion planning</p>
+        <ul class="list-unstyled">
+          <li><a href="size-calculator.html" class="text-white"><i class="fas fa-calculator me-2"></i>Size Calculator</a></li>
+          <li><a href="size_guide.html" class="text-white"><i class="fas fa-ruler me-2"></i>Size Guide</a></li>
+          <li><a href="shipping.html" class="text-white"><i class="fas fa-shipping-fast me-2"></i>Shipping Calculator</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4 mb-4">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="men.html" class="text-white">Men</a></li>
+          <li><a href="women.html" class="text-white">Women</a></li>
+          <li><a href="children.html" class="text-white">Children</a></li>
+          <li><a href="accessories.html" class="text-white">Accessories</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4 mb-4">
+        <h5>Contact</h5>
+        <p><i class="fas fa-envelope me-2"></i>hello@noir.mu</p>
+        <p><i class="fas fa-phone me-2"></i>+230 5847 2192</p>
+      </div>
+    </div>
+    <hr class="bg-secondary">
+    <div class="text-center mt-4">
+      <p>&copy; 2026 NØIR. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+let display = document.getElementById('display');
+let currentInput = '0';
+let previousInput = '';
+let operator = '';
+let shouldResetScreen = false;
+
+function updateDisplay() {
+  display.textContent = currentInput;
+}
+
+function appendNumber(number) {
+  if (currentInput === '0' || shouldResetScreen) {
+    currentInput = number;
+    shouldResetScreen = false;
+  } else {
+    currentInput += number;
+  }
+  updateDisplay();
+}
+
+function appendDecimal() {
+  if (shouldResetScreen) {
+    currentInput = '0.';
+    shouldResetScreen = false;
+  } else if (!currentInput.includes('.')) {
+    currentInput += '.';
+  }
+  updateDisplay();
+}
+
+function appendOperator(op) {
+  if (operator !== '') {
+    calculateResult();
+  }
+  previousInput = currentInput;
+  operator = op;
+  shouldResetScreen = true;
+}
+
+function calculateResult() {
+  let computation;
+  const prev = parseFloat(previousInput);
+  const current = parseFloat(currentInput);
+  
+  if (isNaN(prev) || isNaN(current)) return;
+  
+  switch (operator) {
+    case '+':
+      computation = prev + current;
+      break;
+    case '-':
+      computation = prev - current;
+      break;
+    case '*':
+      computation = prev * current;
+      break;
+    case '/':
+      computation = prev / current;
+      break;
+    default:
+      return;
+  }
+  
+  currentInput = computation.toString();
+  operator = '';
+  previousInput = '';
+  updateDisplay();
+}
+
+function clearDisplay() {
+  currentInput = '0';
+  previousInput = '';
+  operator = '';
+  updateDisplay();
+}
+
+function deleteLast() {
+  if (currentInput.length === 1) {
+    currentInput = '0';
+  } else {
+    currentInput = currentInput.slice(0, -1);
+  }
+  updateDisplay();
+}
+
+updateDisplay();
+
+function calculateFabricYards(style, size) {
+  const baseYards = {
+    'suit': 3.5,
+    'dress': 4.0,
+    'shirt': 2.0,
+    'coat': 4.5
+  };
+  
+  const sizeMultiplier = {
+    'S': 0.9,
+    'M': 1.0,
+    'L': 1.1,
+    'XL': 1.2
+  };
+  
+  return baseYards[style] * sizeMultiplier[size];
+}
+
+function convertSize(measurement, country) {
+  const conversions = {
+    'US': measurement / 2.54,
+    'EU': measurement + 10,
+    'UK': (measurement / 2.54) - 6,
+    'JP': measurement
+  };
+  
+  return conversions[country] || measurement;
+}
+</script>
+</body>
+</html>

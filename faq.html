@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NØIR - Frequently Asked Questions</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .faq-hero {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1552664730-d307ca884978?w=1600');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        .faq-category {
+            margin-bottom: 40px;
+        }
+        
+        .category-card {
+            background: #2d2d2d;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            height: 100%;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            border: 2px solid #444;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            border-color: #00bcd4;
+        }
+        
+        .category-icon {
+            width: 70px;
+            height: 70px;
+            background: #00bcd4;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            border: 3px solid white;
+        }
+        
+        .faq-accordion .accordion-item {
+            background: #2d2d2d;
+            border: 2px solid #444;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .faq-accordion .accordion-button {
+            background: #333;
+            color: #ffffff;
+            font-weight: 600;
+            padding: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .faq-accordion .accordion-button:not(.collapsed) {
+            background: #3a3a3a;
+            color: #ffffff;
+            box-shadow: none;
+        }
+        
+        .faq-accordion .accordion-button::after {
+            filter: invert(1);
+        }
+        
+        .faq-accordion .accordion-body {
+            background: #2d2d2d;
+            color: #ffffff;
+            padding: 20px;
+            line-height: 1.7;
+        }
+        
+        .search-box {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+        }
+        
+        .search-input {
+            padding-left: 45px;
+            padding-right: 45px;
+            background-color: #2d2d2d;
+            border: 2px solid #555;
+            color: #ffffff;
+            font-size: 1.1rem;
+        }
+        
+        .clear-search {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #888;
+            cursor: pointer;
+            display: none;
+        }
+        
+        .contact-promo {
+            background: #2d2d2d;
+            border-radius: 10px;
+            padding: 40px;
+            margin-top: 50px;
+            text-align: center;
+            border: 2px solid #444;
+        }
+        
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            background: #00bcd4;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            border: 3px solid white;
+        }
+        
+        .quick-links {
+            background: #2d2d2d;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 30px;
+            border: 2px solid #444;
+        }
+        
+        .link-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .quick-link-item {
+            background: #333;
+            padding: 15px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s;
+            border: 1px solid #555;
+        }
+        
+        .quick-link-item:hover {
+            background: #3a3a3a;
+            text-decoration: none;
+            border-color: #00bcd4;
+        }
+        
+        .faq-stat {
+            text-align: center;
+            padding: 20px;
+            background: #2d2d2d;
+            border-radius: 10px;
+            border: 2px solid #444;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #00bcd4;
+            display: block;
+        }
+        
+        .stat-label {
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            color: #ffffff;
+            font-weight: 600;
+        }
+        
+        .text-muted {
+            color: #cccccc !important;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4" href="index.html">NØIR</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="men.html">Men</a></li>
+                    <li class="nav-item"><a class="nav-link" href="women.html">Women</a></li>
+                    <li class="nav-item"><a class="nav-link" href="children.html">Children</a></li>
+                    <li class="nav-item"><a class="nav-link" href="accessories.html">Accessories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cart.html">Cart</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="faq.html">FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main style="padding-top: 76px;">
+        <section class="faq-hero">
+            <div class="container text-center">
+                <h1 class="display-3 fw-bold mb-4">Frequently Asked Questions</h1>
+                <p class="lead fs-4">Find quick answers to common questions</p>
+            </div>
+        </section>
+
+        <section class="py-4">
+            <div class="container">
+                <div class="row mb-5">
+                    <div class="col-lg-8 mx-auto">
+                        <div class="search-box">
+                            <div class="search-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <input type="text" 
+                                   class="form-control form-control-custom search-input" 
+                                   id="faqSearch" 
+                                   placeholder="Search for answers...">
+                            <button class="clear-search" id="clearSearch" onclick="clearSearch()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-5">
+                    <div class="col-md-3">
+                        <div class="faq-stat">
+                            <span class="stat-number">24/7</span>
+                            <span class="stat-label">Support Available</span>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="faq-stat">
+                            <span class="stat-number">98%</span>
+                            <span class="stat-label">Questions Answered</span>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="faq-stat">
+                            <span class="stat-number">2h</span>
+                            <span class="stat-label">Avg Response Time</span>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="faq-stat">
+                            <span class="stat-number">500+</span>
+                            <span class="stat-label">FAQs in Database</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-5">
+                    <div class="col-12">
+                        <h2 class="text-center mb-4">Browse by Category</h2>
+                    </div>
+                    
+                    <div class="col-md-3">
+                        <div class="category-card" onclick="showCategory('ordering')">
+                            <div class="category-icon">
+                                <i class="fas fa-shopping-cart fa-2x text-white"></i>
+                            </div>
+                            <h5>Ordering</h5>
+                            <p class="text-muted small">Placing and managing orders</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3">
+                        <div class="category-card" onclick="showCategory('shipping')">
+                            <div class="category-icon">
+                                <i class="fas fa-truck fa-2x text-white"></i>
+                            </div>
+                            <h5>Shipping & Delivery</h5>
+                            <p class="text-muted small">Delivery times and tracking</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3">
+                        <div class="category-card" onclick="showCategory('returns')">
+                            <div class="category-icon">
+                                <i class="fas fa-exchange-alt fa-2x text-white"></i>
+                            </div>
+                            <h5>Returns & Exchanges</h5>
+                            <p class="text-muted small">Return policy and process</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3">
+                        <div class="category-card" onclick="showCategory('products')">
+                            <div class="category-icon">
+                                <i class="fas fa-tshirt fa-2x text-white"></i>
+                            </div>
+                            <h5>Products & Sizing</h5>
+                            <p class="text-muted small">Product info and size guides</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-10 mx-auto">
+                        <div class="faq-category" id="orderingCategory">
+                            <h3 class="mb-4"><i class="fas fa-shopping-cart me-2"></i>Ordering Questions</h3>
+                            <div class="faq-accordion accordion" id="orderingAccordion">
+                                <div class="accordion-item">
+                                    <h4 class="accordion-header">
+                                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#order1">
+                                            How do I place an order?
+                                        </button>
+                                    </h4>
+                                    <div id="order1" class="accordion-collapse collapse show">
+                                        <div class="accordion-body">
+                                            <p>To place an order:</p>
+                                            <ol>
+                                                <li>Browse our collections and select items</li>
+                                                <li>Choose size, color, and quantity</li>
+                                                <li>Click "Add to Cart"</li>
+                                                <li>Review your cart and click "Checkout"</li>
+                                                <li>Enter shipping and payment information</li>
+                                                <li>Confirm your order</li>
+                                            </ol>
+                                            <p>You'll receive an order confirmation email immediately.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="accordion-item">
+                                    <h4 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#order2">
+                                            Can I modify or cancel my order?
+                                        </button>
+                                    </h4>
+                                    <div id="order2" class="accordion-collapse collapse">
+                                        <div class="accordion-body">
+                                            <p>Orders can be modified or cancelled within 1 hour of placement. After this window, orders enter processing and cannot be changed.</p>
+                                            <p>To request cancellation:</p>
+                                            <ol>
+                                                <li>Go to "My Orders" in your account</li>
+                                                <li>Select the order you want to cancel</li>
+                                                <li>Click "Request Cancellation"</li>
+                                                <li>Our team will process your request</li>
+                                            </ol>
+                                            <p>If your order has already shipped, you'll need to wait for delivery and use our returns process.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="accordion-item">
+                                    <h4 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#order3">
+                                            What payment methods do you accept?
+                                        </button>
+                                    </h4>
+                                    <div id="order3" class="accordion-collapse collapse">
+                                        <div class="accordion-body">
+                                            <p>We accept the following payment methods:</p>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <h6>Credit/Debit Cards</h6>
+                                                    <ul>
+                                                        <li>Visa</li>
+                                                        <li>MasterCard</li>
+                                                        <li>American Express</li>
+                                                        <li>Discover</li>
+                                                    </ul>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <h6>Digital Wallets</h6>
+                                                    <ul>
+                                                        <li>PayPal</li>
+                                                        <li>Apple Pay</li>
+                                                        <li>Google Pay</li>
+                                                        <li>Samsung Pay</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <p class="mt-3"><strong>Note:</strong> All payments are encrypted and secure. We never store your full payment details.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="accordion-item">
+                                    <h4 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#order4">
+                                            Is it safe to shop on your website?
+                                    </button>
+                                    </h4>
+                                    <div id="order4" class="accordion-collapse collapse">
+                                        <div class="accordion-body">
+                                            <p>Yes, shopping on NØIR is completely safe. We use:</p>
+                                            <ul>
+                                                <li><strong>256-bit SSL encryption</strong> for all data transmission</li>
+                                                <li><strong>PCI-DSS compliance</strong> for payment processing</li>
+                                                <li><strong>Secure server infrastructure</strong> with regular security audits</li>
+                                                <li><strong>Two-factor authentication</strong> for account access</li>
+                                            </ul>
+                                            <p>Your personal and payment information is protected with industry-standard security measures. We never share your data with third parties without your consent.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-category" id="shippingCategory" style="display: none;">
+                            <h3 class="mb-4"><i class="fas fa-truck me-2"></i>Shipping & Delivery</h3>
+                            <div class="faq-accordion accordion" id="shippingAccordion">
+                                <div class="accordion-item">
+                                    <h4 class="accordion-header">
+                                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#ship1">
+                                            How long does shipping take?
+                                        </button>
+                                    </h4>
+                                    <div id="ship1" class="accordion-collapse collapse show">
+                                        <div class="accordion-body">
+                                            <p>Shipping times vary by destination and method:</p>
+                                            <div class="table-responsive">
+                                                <table class="table table-dark">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Service</th>
+                                                            <th>Delivery Time</th>
+                                                            <th>Cost</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>Standard Shipping</td>
+                                                            <td>5-10 business days</td>
+                                                            <td>$15 (Free over $200)</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Express Shipping</td>
+                                                            <td>2-4 business days</td>
+                                                            <td>$30</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Overnight Shipping</td>
+                                                            <td>1-2 business days</td>
+                                                            <td>$50</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <p><strong>Note:</strong> These are estimates. Actual delivery times may vary due to customs processing for international orders.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="accordion-item">
+                                    <h4 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ship2">
+                                            Do you ship internationally?
+                                        </button>
+                                    </h4>
+                                    <div id="ship2" class="accordion-collapse collapse">
+                                        <div class="accordion-body">
+                                            <p>Yes, we ship to over 100 countries worldwide. International shipping rates and times vary by destination.</p>
+                                            <p><strong>Important notes for international orders:</strong></p>
+                                            <ul>
+                                                <li>Customs duties and taxes may apply</li>
+                                                <li>Delivery times are estimates only</li>
+                                                <li>Some restrictions may apply to certain countries</li>
+                                                <li>All prices are in USD</li>
+                                            </ul>
+                                            <p>Use our <a href="shipping.html" class="text-highlight">shipping calculator</a> to estimate costs for your location.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="accordion-item">
+                                    <h4 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ship3">
+                                            How can I track my order?
+                                        </button>
+                                    </h4>
+                                    <div id="ship3" class="accordion-collapse collapse">
+                                        <div class="accordion-body">
+                                            <p>You can track your order in several ways:</p>
+                                            <ol>
+                                                <li><strong>Email Notification:</strong> You'll receive a tracking number via email once your order ships</li>
+                                                <li><strong>Account Dashboard:</strong> Log into your account and visit "My Orders"</li>
+                                                <li><strong>Track Order Page:</strong> Use our <a href="shipping.html" class="text-highlight">tracking tool</a> with your order number</li>
+                                                <li><strong>SMS Updates:</strong> Opt-in during checkout for text message updates</li>
+                                            </ol>
+                                            <p>If you're having trouble tracking your order, please <a href="contact.html" class="text-highlight">contact our support team</a>.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-category" id="returnsCategory" style="display: none;">
+                            <h3 class="mb-4"><i class="fas fa-exchange-alt me-2"></i>Returns & Exchanges</h3>
+                            <div class="faq-accordion accordion" id="returnsAccordion">
+                                <div class="accordion-item">
+                                    <h4 class="accordion-header">
+                                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#return1">
+                                            What is your return policy?
+                                        </button>
+                                    </h4>
+                                    <div id="return1" class="accordion-collapse collapse show">
+                                        <div class="accordion-body">
+                                            <p>Our return policy is designed to be customer-friendly:</p>
+                                            <ul>
+                                                <li><strong>Return Window:</strong> 30 days from delivery date</li>
+                                                <li><strong>Condition:</strong> Items must be unworn, unwashed, and with original tags</li>
+                                                <li><strong>Packaging:</strong> Original packaging should be included</li>
+                                                <li><strong>Proof of Purchase:</strong> Order number or receipt required</li>
+                                            </ul>
+                                            <p><strong>Non-returnable items:</strong></p>
+                                            <ul>
+                                                <li>Custom-made or personalized items</li>
+                                                <li>Final sale items (marked as such)</li>
+                                                <li>Intimate apparel (for hygiene reasons)</li>
+                                                <li>Items damaged due to customer misuse</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="accordion-item">
+                                    <h4 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#return2">
+                                            How do I return an item?
+                                        </button>
+                                    </h4>
+                                    <div id="return2" class="accordion-collapse collapse">
+                                        <div class="accordion-body">
+                                            <p>Follow these steps to return an item:</p>
+                                            <ol>
+                                                <li>Log into your account and go to "My Orders"</li>
+                                                <li>Select the item(s) you want to return</li>
+                                                <li>Choose return reason and preferred resolution (refund or exchange)</li>
+                                                <li>Print the prepaid return label provided</li>
+                                                <li>Pack the item securely with all original tags</li>
+                                                <li>Attach the return label to the package</li>
+                                                <li>Drop off at any authorized shipping location</li>
+                                            </ol>
+                                            <p><strong>Important:</strong> We recommend using the prepaid label for faster processing. Returns using other methods may experience delays.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="accordion-item">
+                                    <h4 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#return3">
+                                            How long do refunds take?
+                                        </button>
+                                    </h4>
+                                    <div id="return3" class="accordion-collapse collapse">
+                                        <div class="accordion-body">
+                                            <p>Refund processing times:</p>
+                                            <ul>
+                                                <li><strong>Credit Card Refunds:</strong> 5-10 business days after we receive your return</li>
+                                                <li><strong>PayPal Refunds:</strong> 3-5 business days after we receive your return</li>
+                                                <li><strong>Store Credit:</strong> Instant upon return approval</li>
+                                            </ul>
+                                            <p>The timeline includes:</p>
+                                            <ol>
+                                                <li>Return transit time to our warehouse (3-7 business days)</li>
+                                                <li>Quality check and processing (1-2 business days)</li>
+                                                <li>Refund initiation (1 business day)</li>
+                                                <li>Bank processing time (varies by institution)</li>
+                                            </ol>
+                                            <p>You'll receive email notifications at each stage of the process.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-category" id="productsCategory" style="display: none;">
+                            <h3 class="mb-4"><i class="fas fa-tshirt me-2"></i>Products & Sizing</h3>
+                            <div class="faq-accordion accordion" id="productsAccordion">
+                                <div class="accordion-item">
+                                    <h4 class="accordion-header">
+                                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#product1">
+                                            How do I choose the right size?
+                                        </button>
+                                    </h4>
+                                    <div id="product1" class="accordion-collapse collapse show">
+                                        <div class="accordion-body">
+                                            <p>Finding the right size is easy with our comprehensive guides:</p>
+                                            <ol>
+                                                <li>Visit our <a href="size_guide.html" class="text-highlight">Size Guide</a> page</li>
+                                                <li>Select your category (Men, Women, Children, Accessories)</li>
+                                                <li>Use a soft measuring tape to take your measurements</li>
+                                                <li>Compare your measurements to our size charts</li>
+                                                <li>Check individual product pages for specific fit notes</li>
+                                            </ol>
+                                            <p><strong>Pro Tips:</strong></p>
+                                            <ul>
+                                                <li>Measure yourself while wearing appropriate undergarments</li>
+                                                <li>Consider the fabric - some materials have more stretch</li>
+                                                <li>Read customer reviews for specific fit feedback</li>
+                                                <li>When in doubt between sizes, size up</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="accordion-item">
+                                    <h4 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#product2">
+                                            Are your products ethically made?
+                                        </button>
+                                    </h4>
+                                    <div id="product2" class="accordion-collapse collapse">
+                                        <div class="accordion-body">
+                                            <p>Yes, ethical production is at the core of our values:</p>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <h6>Materials</h6>
+                                                    <ul>
+                                                        <li>Organic cotton and sustainable fabrics</li>
+                                                        <li>Recycled materials where possible</li>
+                                                        <li>Non-toxic, eco-friendly dyes</li>
+                                                        <li>Traceable supply chain</li>
+                                                    </ul>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <h6>Production</h6>
+                                                    <ul>
+                                                        <li>Fair wages and safe working conditions</li>
+                                                        <li>No child or forced labor</li>
+                                                        <li>Regular factory audits</li>
+                                                        <li>Local artisan partnerships</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <p class="mt-3">We're committed to transparency and sustainability. Our factories are certified by independent organizations, and we regularly publish our sustainability reports.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="accordion-item">
+                                    <h4 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#product3">
+                                            How should I care for my NØIR items?
+                                        </button>
+                                    </h4>
+                                    <div id="product3" class="accordion-collapse collapse">
+                                        <div class="accordion-body">
+                                            <p>Proper care ensures your items last longer:</p>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <h6>General Care Tips</h6>
+                                                    <ul>
+                                                        <li>Always check care labels first</li>
+                                                        <li>Wash dark colors separately</li>
+                                                        <li>Use mild, eco-friendly detergents</li>
+                                                        <li>Air dry when possible</li>
+                                                        <li>Store in cool, dry places</li>
+                                                    </ul>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <h6>Specific Fabrics</h6>
+                                                    <ul>
+                                                        <li><strong>Wool:</strong> Dry clean or hand wash cold</li>
+                                                        <li><strong>Silk:</strong> Hand wash cold or dry clean</li>
+                                                        <li><strong>Cotton:</strong> Machine wash cold, tumble dry low</li>
+                                                        <li><strong>Leather:</strong> Professional cleaning only</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <p class="mt-3">Each product page includes specific care instructions. For delicate items, we recommend professional cleaning.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-links">
+                    <h4 class="mb-3">Quick Help Links</h4>
+                    <div class="link-grid">
+                        <a href="shipping.html" class="quick-link-item text-white">
+                            <i class="fas fa-truck"></i>
+                            <span>Shipping Information</span>
+                        </a>
+                        <a href="size_guide.html" class="quick-link-item text-white">
+                            <i class="fas fa-ruler-combined"></i>
+                            <span>Size Guide</span>
+                        </a>
+                        <a href="contact.html" class="quick-link-item text-white">
+                            <i class="fas fa-headset"></i>
+                            <span>Contact Support</span>
+                        </a>
+                        <a href="returns.html" class="quick-link-item text-white">
+                            <i class="fas fa-undo"></i>
+                            <span>Return Policy</span>
+                        </a>
+                        <a href="privacy.html" class="quick-link-item text-white">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Privacy Policy</span>
+                        </a>
+                        <a href="terms.html" class="quick-link-item text-white">
+                            <i class="fas fa-file-contract"></i>
+                            <span>Terms of Service</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-promo">
+                    <div class="contact-icon">
+                        <i class="fas fa-headset fa-2x text-white"></i>
+                    </div>
+                    <h3>Still Have Questions?</h3>
+                    <p class="mb-4">Our customer support team is available 24/7 to help you.</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="contact.html" class="btn btn-outline-light px-4">
+                            <i class="fas fa-envelope me-2"></i>Email Us
+                        </a>
+                        <a href="tel:+23058472192" class="btn btn-outline-light px-4">
+                            <i class="fas fa-phone me-2"></i>Call Us
+                        </a>
+                        <button class="btn btn-outline-light px-4" onclick="openLiveChat()">
+                            <i class="fas fa-comments me-2"></i>Live Chat
+                        </button>
+                    </div>
+                    <p class="mt-4 text-muted small">
+                        <i class="fas fa-clock me-1"></i>Available 24/7 | 
+                        <i class="fas fa-globe me-1 ms-2"></i>Global Support | 
+                        <i class="fas fa-star me-1 ms-2"></i>4.8/5 Rating
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-black text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>FAQ & Help Center</h5>
+                    <p>Your questions, answered</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Most Popular FAQs</h5>
+                    <ul class="list-unstyled small">
+                        <li><a href="#order1" class="text-white">How to place an order</a></li>
+                        <li><a href="#ship1" class="text-white">Shipping times</a></li>
+                        <li><a href="#return1" class="text-white">Return policy</a></li>
+                        <li><a href="#product1" class="text-white">Choosing sizes</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Need Immediate Help?</h5>
+                    <p>Check our knowledge base or contact support.</p>
+                    <a href="contact.html" class="btn btn-sm btn-outline-light">Get Help Now</a>
+                </div>
+            </div>
+            <hr class="bg-white my-4">
+            <div class="text-center">
+                <p>&copy; 2026 NØIR. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        function showCategory(category) {
+            document.querySelectorAll('.faq-category').forEach(cat => {
+                cat.style.display = 'none';
+            });
+            
+            document.getElementById(category + 'Category').style.display = 'block';
+            
+            document.getElementById(category + 'Category').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+        
+        const searchInput = document.getElementById('faqSearch');
+        const clearSearchBtn = document.getElementById('clearSearch');
+        
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase().trim();
+            
+            if (searchTerm) {
+                clearSearchBtn.style.display = 'block';
+                performSearch(searchTerm);
+            } else {
+                clearSearchBtn.style.display = 'none';
+                resetSearch();
+            }
+        });
+        
+        function performSearch(term) {
+            const questions = document.querySelectorAll('.accordion-button');
+            const answers = document.querySelectorAll('.accordion-body');
+            
+            let foundResults = false;
+            
+            questions.forEach((question, index) => {
+                const questionText = question.textContent.toLowerCase();
+                const answer = answers[index];
+                const answerText = answer.textContent.toLowerCase();
+                
+                if (questionText.includes(term) || answerText.includes(term)) {
+                    question.closest('.accordion-item').style.display = 'block';
+                    
+                    if (answerText.includes(term)) {
+                        const collapseId = question.getAttribute('data-bs-target');
+                        const collapseElement = document.querySelector(collapseId);
+                        if (!collapseElement.classList.contains('show')) {
+                            new bootstrap.Collapse(collapseElement, {
+                                toggle: true
+                            });
+                        }
+                    }
+                    
+                    foundResults = true;
+                } else {
+                    question.closest('.accordion-item').style.display = 'none';
+                }
+            });
+            
+            document.querySelectorAll('.faq-category').forEach(category => {
+                const visibleItems = category.querySelectorAll('.accordion-item[style="display: block"]');
+                if (visibleItems.length > 0) {
+                    category.style.display = 'block';
+                } else {
+                    category.style.display = 'none';
+                }
+            });
+            
+            const existingMessage = document.querySelector('.no-results');
+            if (existingMessage) existingMessage.remove();
+            
+            if (!foundResults) {
+                const message = document.createElement('div');
+                message.className = 'alert alert-info no-results text-center mt-4';
+                message.innerHTML = `
+                    <h5>No results found for "${term}"</h5>
+                    <p class="mb-2">Try different keywords or contact our support team.</p>
+                    <button class="btn btn-sm btn-outline-light" onclick="clearSearch()">Clear Search</button>
+                `;
+                
+                const container = document.querySelector('.container');
+                container.insertBefore(message, document.querySelector('.quick-links'));
+            }
+        }
+        
+        function resetSearch() {
+            document.querySelectorAll('.accordion-item').forEach(item => {
+                item.style.display = 'block';
+            });
+            
+            document.querySelectorAll('.faq-category').forEach(category => {
+                category.style.display = 'block';
+            });
+            
+            const existingMessage = document.querySelector('.no-results');
+            if (existingMessage) existingMessage.remove();
+        }
+        
+        function clearSearch() {
+            searchInput.value = '';
+            clearSearchBtn.style.display = 'none';
+            resetSearch();
+            searchInput.focus();
+        }
+        
+        function openLiveChat() {
+            const chatWindow = document.createElement('div');
+            chatWindow.className = 'position-fixed bottom-0 end-0 m-3';
+            chatWindow.style.zIndex = '9999';
+            chatWindow.style.width = '350px';
+            chatWindow.innerHTML = `
+                <div class="card bg-dark text-white">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h6 class="mb-0"><i class="fas fa-comments me-2"></i>Live Chat Support</h6>
+                        <button type="button" class="btn-close btn-close-white" onclick="this.parentElement.parentElement.parentElement.remove()"></button>
+                    </div>
+                    <div class="card-body" style="height: 300px; overflow-y: auto;">
+                        <div class="text-center mb-3">
+                            <div class="spinner-border spinner-border-sm text-light me-2"></div>
+                            <span>Connecting to support agent...</span>
+                        </div>
+                        <div class="chat-message agent">
+                            <div class="message-bubble bg-secondary text-white p-3 rounded mb-2">
+                                <small>Hi! I'm Sarah, your NØIR support agent. How can I help you today?</small>
+                            </div>
+                            <small class="text-muted d-block text-end">Just now</small>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="input-group">
+                            <input type="text" class="form-control form-control-sm" placeholder="Type your message...">
+                            <button class="btn btn-outline-light btn-sm">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <small class="text-muted d-block mt-2"><i class="fas fa-clock me-1"></i>Average response time: 2 minutes</small>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(chatWindow);
+            
+            setTimeout(() => {
+                if (chatWindow.parentElement && !chatWindow.querySelector('input:focus')) {
+                    chatWindow.remove();
+                }
+            }, 30000);
+        }
+        
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'f') {
+                e.preventDefault();
+                searchInput.focus();
+                searchInput.select();
+            }
+            
+            if (e.key === 'Escape' && searchInput.value) {
+                clearSearch();
+            }
+        });
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const accordions = document.querySelectorAll('.accordion');
+            accordions.forEach(accordion => {
+                new bootstrap.Collapse(accordion.querySelector('.accordion-collapse'), {
+                    toggle: false
+                });
+            });
+            
+            document.querySelectorAll('.faq-accordion .accordion-item:first-child .accordion-button').forEach(button => {
+                if (!button.classList.contains('collapsed')) {
+                    const collapseId = button.getAttribute('data-bs-target');
+                    const collapseElement = document.querySelector(collapseId);
+                    new bootstrap.Collapse(collapseElement, {
+                        show: true
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

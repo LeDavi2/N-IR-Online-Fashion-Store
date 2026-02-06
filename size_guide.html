@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NØIR - Size Guide</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .size-guide-hero {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            color: white;
+        }
+        .size-table {
+            margin-bottom: 40px;
+        }
+        .size-converter {
+            background: #2d2d2d;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        .measurement-tips li {
+            margin-bottom: 15px;
+        }
+        .measurement-tips i {
+            color: #00bcd4;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4" href="index.html">NØIR</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="men.html">Men</a></li>
+                    <li class="nav-item"><a class="nav-link" href="women.html">Women</a></li>
+                    <li class="nav-item"><a class="nav-link" href="children.html">Children</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="size_guide.html">Size Guide</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main style="padding-top: 76px;">
+        <section class="size-guide-hero">
+            <div class="container text-center">
+                <h1 class="display-3 fw-bold mb-4">Size Guide</h1>
+                <p class="lead fs-4">Find your perfect fit with NØIR</p>
+            </div>
+        </section>
+
+        <section class="py-5">
+            <div class="container">
+                <div class="row g-4 size-table">
+                    <div class="col-md-6">
+                        <h3>Men's Size Chart</h3>
+                        <table class="table table-dark table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Size</th>
+                                    <th>Chest (cm)</th>
+                                    <th>Waist (cm)</th>
+                                    <th>Hips (cm)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>XS</td><td>88</td><td>76</td><td>92</td></tr>
+                                <tr><td>S</td><td>92</td><td>80</td><td>96</td></tr>
+                                <tr><td>M</td><td>96</td><td>84</td><td>100</td></tr>
+                                <tr><td>L</td><td>100</td><td>88</td><td>104</td></tr>
+                                <tr><td>XL</td><td>104</td><td>92</td><td>108</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col-md-6">
+                        <h3>Women's Size Chart</h3>
+                        <table class="table table-dark table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Size</th>
+                                    <th>Bust (cm)</th>
+                                    <th>Waist (cm)</th>
+                                    <th>Hips (cm)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>XS</td><td>82</td><td>64</td><td>88</td></tr>
+                                <tr><td>S</td><td>86</td><td>68</td><td>92</td></tr>
+                                <tr><td>M</td><td>90</td><td>72</td><td>96</td></tr>
+                                <tr><td>L</td><td>94</td><td>76</td><td>100</td></tr>
+                                <tr><td>XL</td><td>98</td><td>80</td><td>104</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="row mt-5">
+                    <div class="col-12">
+                        <h3>Measurement Tips</h3>
+                        <ul class="measurement-tips">
+                            <li><i class="fas fa-ruler"></i>Use a soft measuring tape</li>
+                            <li><i class="fas fa-user"></i>Measure over undergarments</li>
+                            <li><i class="fas fa-exclamation-circle"></i>Keep tape level and snug</li>
+                            <li><i class="fas fa-arrow-up"></i>Round up for odd measurements</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="size-converter mt-5">
+                    <h3>Size Converter</h3>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label for="sizeSystemFrom" class="form-label">From</label>
+                            <select id="sizeSystemFrom" class="form-select">
+                                <option value="US">US</option>
+                                <option value="EU">EU</option>
+                                <option value="UK">UK</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="sizeSystemTo" class="form-label">To</label>
+                            <select id="sizeSystemTo" class="form-select">
+                                <option value="US">US</option>
+                                <option value="EU">EU</option>
+                                <option value="UK">UK</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="sizeValue" class="form-label">Size</label>
+                            <input type="number" id="sizeValue" class="form-control" min="0" max="50" value="10">
+                        </div>
+                    </div>
+                    <button class="btn btn-outline-light mt-3 w-100" onclick="convertSize()">Convert</button>
+                    <div id="conversionResult" class="mt-3 text-center fs-4"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-black text-white py-4">
+        <div class="container text-center">
+            <p>© 2026 NØIR. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function convertSize() {
+            const from = document.getElementById('sizeSystemFrom').value;
+            const to = document.getElementById('sizeSystemTo').value;
+            const value = parseFloat(document.getElementById('sizeValue').value);
+            if (from === to) {
+                document.getElementById('conversionResult').textContent = `Same system: ${value}`;
+                return;
+            }
+            let result;
+            const conversions = {
+                UStoEU: (us) => us + 30,
+                EUtoUS: (eu) => eu - 30,
+                UStoUK: (us) => us - 1,
+                UKtoUS: (uk) => uk + 1,
+                EUtoUK: (eu) => eu - 31,
+                UKtoEU: (uk) => uk + 31
+            };
+            const key = from + 'to' + to;
+            result = conversions[key] ? conversions[key](value) : 'Conversion not available';
+            document.getElementById('conversionResult').textContent = `Converted size: ${result}`;
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('sizeValue').addEventListener('input', function() {
+                let value = parseInt(this.value);
+                if (isNaN(value)) value = 0;
+                if (value < 0) this.value = 0;
+                if (value > 50) this.value = 50;
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NØIR - About Us</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .about-hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1558769132-cb1aea458c5e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            color: white;
+        }
+        .mission-section {
+            background: #2d2d2d;
+            padding: 80px 0;
+        }
+        .team-member {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .team-member img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 4px solid #444;
+        }
+        .values-list {
+            list-style: none;
+            padding: 0;
+        }
+        .values-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #444;
+        }
+        .values-list li:last-child {
+            border-bottom: none;
+        }
+        .values-list i {
+            color: #00bcd4;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4" href="index.html">NØIR</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="men.html">Men</a></li>
+                    <li class="nav-item"><a class="nav-link" href="women.html">Women</a></li>
+                    <li class="nav-item"><a class="nav-link" href="children.html">Children</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cart.html">Cart</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <main style="padding-top: 76px;">
+        <section class="about-hero">
+            <div class="container text-center">
+                <h1 class="display-3 fw-bold mb-4">About NØIR</h1>
+                <p class="lead fs-4">Timeless elegance. Modern luxury. Since 2010.</p>
+            </div>
+        </section>
+        <section class="mission-section">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <h2 class="mb-4">Our Mission</h2>
+                        <p>We are a global luxury e-commerce fashion house providing high-quality, timeless apparel for men, women, and children. Founded in 2010, NØIR has grown to serve discerning customers worldwide, open 24/7 for your convenience.</p>
+                        <p>Our mission is to deliver effortless elegance through minimalist design, premium materials, and ethical sourcing. Every piece is crafted to the highest standards of luxury.</p>
+                        <p>Sizes range from XS to XL, with bespoke custom options available upon request.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="NØIR Boutique Interior" 
+                             class="img-fluid rounded shadow">
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="py-5">
+            <div class="container">
+                <h2 class="text-center mb-5">Our Core Values</h2>
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul class="values-list">
+                            <li><i class="fas fa-star"></i> Quality First: Premium materials and craftsmanship</li>
+                            <li><i class="fas fa-leaf"></i> Sustainability: Ethical sourcing and production</li>
+                            <li><i class="fas fa-heart"></i> Customer Focus: 24/7 global support</li>
+                            <li><i class="fas fa-globe"></i> Global Reach: Shipping to 100+ countries</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card card-custom">
+                            <div class="card-body">
+                                <h5 class="card-title">Quick Facts</h5>
+                                <table class="table table-dark table-borderless">
+                                    <tr>
+                                        <td>Founded:</td>
+                                        <td>2010</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Headquarters:</td>
+                                        <td>Mauritius</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Countries Served:</td>
+                                        <td>100+</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Products:</td>
+                                        <td>1000+</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Customer Rating:</td>
+                                        <td>4.8/5 ⭐</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="py-5 bg-dark">
+            <div class="container">
+                <h2 class="text-center mb-5">Meet Our Team</h2>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="team-member">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400" alt="Alex Chen">
+                            <h5>Alex Chen</h5>
+                            <p class="text-muted">Creative Director</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="team-member">
+                            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w-400" alt="Sarah Johnson">
+                            <h5>Sarah Johnson</h5>
+                            <p class="text-muted">Head of Design</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="team-member">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400" alt="Michael Rodriguez">
+                            <h5>Michael Rodriguez</h5>
+                            <p class="text-muted">Production Manager</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="team-member">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400" alt="Lisa Wang">
+                            <h5>Lisa Wang</h5>
+                            <p class="text-muted">Customer Experience</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="py-5">
+            <div class="container">
+                <h2 class="text-center mb-5">What Our Customers Say</h2>
+                <div class="row">
+                    <div class="col-md-3 mb-4">
+                        <div class="card card-custom h-100">
+                            <div class="card-body">
+                                <blockquote class="blockquote">
+                                    <p class="mb-3">"Every detail screams luxury. From the stitching to the fit, NØIR delivers excellence."</p>
+                                    <footer class="blockquote-footer mt-3">Mayuri<cite class="ms-2">Mauritius</cite></footer>
+                                </blockquote>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="card card-custom h-100">
+                            <div class="card-body">
+                                <blockquote class="blockquote">
+                                    <p class="mb-3">"The quality of the fabrics is outstanding, and the styles are always on trend."</p>
+                                    <footer class="blockquote-footer mt-3">Ryan<cite class="ms-2">USA</cite></footer>
+                                </blockquote>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="card card-custom h-100">
+                            <div class="card-body">
+                                <blockquote class="blockquote">
+                                    <p class="mb-3">"Excellent customer service and super fast international shipping."</p>
+                                    <footer class="blockquote-footer mt-3">Sophie<cite class="ms-2">UK</cite></footer>
+                                </blockquote>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="card card-custom h-100">
+                            <div class="card-body">
+                                <blockquote class="blockquote">
+                                    <p class="mb-3">"Timeless elegance in every piece. NØIR never disappoints."</p>
+                                    <footer class="blockquote-footer mt-3">Hema<cite class="ms-2">India</cite></footer>
+                                </blockquote>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="bg-black text-center text-white py-4">
+        <p>&copy; 2026 NØIR. All rights reserved.</p>
+        <a href="shipping.html" class="text-white mx-2">Shipping</a> |
+        <a href="reviews.html" class="text-white mx-2">Reviews</a> |
+        <a href="checkout.html" class="text-white mx-2">Checkout</a>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const teamMembers = document.querySelectorAll('.team-member');
+            teamMembers.forEach(member => {
+                member.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                    this.style.transition = 'transform 0.3s ease';
+                });
+                member.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            let currentTestimonial = 0;
+            const testimonials = document.querySelectorAll('.card-custom');
+            function rotateTestimonials() {
+                testimonials.forEach((card, index) => {
+                    if (index === currentTestimonial) {
+                        card.style.opacity = '1';
+                        card.style.transform = 'scale(1.05)';
+                    } else {
+                        card.style.opacity = '0.7';
+                        card.style.transform = 'scale(0.95)';
+                    }
+                });
+                currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            }
+            setInterval(rotateTestimonials, 5000);
+            rotateTestimonials();
+        });
+    </script>
+</body>
+</html>

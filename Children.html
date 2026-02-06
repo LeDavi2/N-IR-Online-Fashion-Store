@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NØIR - Children's Collection</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .kids-hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.5)),
+                        url('https://images.unsplash.com/photo-1575414954696-4a7c67e45f83?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            color: white;
+        }
+        .product-label {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #00d4ff;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-weight: bold;
+            z-index: 10;
+        }
+        .price-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #222;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+            border: 2px solid #00d4ff;
+            z-index: 10;
+        }
+        .kids-info-box {
+            background: #222;
+            padding: 25px;
+            border-radius: 8px;
+            border: 2px solid #444;
+            height: 100%;
+        }
+        .age-filter {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .age-btn {
+            padding: 10px 20px;
+            border: 2px solid #444;
+            background: #222;
+            color: #fff;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .age-btn.active {
+            background: #00d4ff;
+            border-color: #00d4ff;
+            color: #000;
+        }
+        .gender-filter {
+            display: flex;
+            gap: 10px;
+        }
+        .gender-btn {
+            padding: 10px 20px;
+            border: 2px solid #444;
+            background: #222;
+            color: #fff;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .gender-btn.active {
+            background: #00d4ff;
+            border-color: #00d4ff;
+            color: #000;
+        }
+        .card-img-top {
+            height: 300px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4" href="index.html">NØIR</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="men.html">Men</a></li>
+                    <li class="nav-item"><a class="nav-link" href="women.html">Women</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="children.html">Children</a></li>
+                    <li class="nav-item"><a class="nav-link" href="accessories.html">Accessories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cart.html">Cart</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <main style="padding-top: 76px;">
+        <section class="kids-hero">
+            <div class="container text-center">
+                <h1 class="display-3 fw-bold mb-4">Children's Collection</h1>
+                <p class="lead fs-4">Comfort, style, and quality for your little ones</p>
+            </div>
+        </section>
+        <section class="py-4">
+            <div class="container">
+                <div class="row mb-5">
+                    <div class="col-md-8">
+                        <h4>Filter by Age Group</h4>
+                        <div class="age-filter">
+                            <button class="age-btn active" data-age="all">All Ages</button>
+                            <button class="age-btn" data-age="2-4">2-4 Years</button>
+                            <button class="age-btn" data-age="5-7">5-7 Years</button>
+                            <button class="age-btn" data-age="8-10">8-10 Years</button>
+                            <button class="age-btn" data-age="11-13">11-13 Years</button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <h4>Filter by Gender</h4>
+                        <div class="gender-filter">
+                            <button class="gender-btn active" data-gender="all">
+                                <i class="fas fa-child"></i> All
+                            </button>
+                            <button class="gender-btn" data-gender="boys">
+                                <i class="fas fa-male"></i> Boys
+                            </button>
+                            <button class="gender-btn" data-gender="girls">
+                                <i class="fas fa-female"></i> Girls
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4" data-age="5-7" data-gender="boys">
+                        <div class="card card-custom product-card">
+                            <div class="product-label">Formal</div>
+                            <div class="price-tag">$80</div>
+                            <img src="Boy's Formal Set.jpeg" 
+                                 class="card-img-top" 
+                                 alt="Boy's Formal Set">
+                            <div class="card-body">
+                                <h5 class="card-title">Boy's Formal Set</h5>
+                                <p class="card-text text-muted">Perfect for weddings and special occasions</p>
+                                <p><small><i class="fas fa-child me-1"></i> Age: 5-7 Years</small></p>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <span class="text-highlight">$80.00</span>
+                                    <div>
+                                        <button class="btn btn-sm btn-dark me-2" onclick="addToWishlist('kid1')">
+                                            <i class="far fa-heart"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-light" onclick="addToCart('kid1')">
+                                            <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-age="8-10" data-gender="girls">
+                        <div class="card card-custom product-card">
+                            <div class="product-label">Party Dress</div>
+                            <div class="price-tag">$90</div>
+                            <img src="Girl's Party Dress.jpeg" 
+                                 class="card-img-top" 
+                                 alt="Girl's Party Dress">
+                            <div class="card-body">
+                                <h5 class="card-title">Girl's Party Dress</h5>
+                                <p class="card-text text-muted">Sparkling dress for birthday parties</p>
+                                <p><small><i class="fas fa-child me-1"></i> Age: 8-10 Years</small></p>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <span class="text-highlight">$90.00</span>
+                                    <div>
+                                        <button class="btn btn-sm btn-dark me-2" onclick="addToWishlist('kid2')">
+                                            <i class="far fa-heart"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-light" onclick="addToCart('kid2')">
+                                            <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-age="2-4" data-gender="all">
+                        <div class="card card-custom product-card">
+                            <div class="product-label">Unisex</div>
+                            <div class="price-tag">$70</div>
+                            <img src="Unisex Casual Outfit.jpeg" 
+                                 class="card-img-top" 
+                                 alt="Unisex Casual Outfit">
+                            <div class="card-body">
+                                <h5 class="card-title">Unisex Casual Outfit</h5>
+                                <p class="card-text text-muted">Comfortable cotton for everyday wear</p>
+                                <p><small><i class="fas fa-child me-1"></i> Age: 2-4 Years</small></p>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <span class="text-highlight">$70.00</span>
+                                    <div>
+                                        <button class="btn btn-sm btn-dark me-2" onclick="addToWishlist('kid3')">
+                                            <i class="far fa-heart"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-light" onclick="addToCart('kid3')">
+                                            <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-age="11-13" data-gender="boys">
+                        <div class="card card-custom product-card">
+                            <div class="product-label">Casual</div>
+                            <div class="price-tag">$65</div>
+                            <img src="Teen Boy's Casual Set.jpeg" 
+                                 class="card-img-top" 
+                                 alt="Teen Boy's Outfit">
+                            <div class="card-body">
+                                <h5 class="card-title">Teen Boy's Casual Set</h5>
+                                <p class="card-text text-muted">Cool and comfortable for teenagers</p>
+                                <p><small><i class="fas fa-child me-1"></i> Age: 11-13 Years</small></p>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <span class="text-highlight">$65.00</span>
+                                    <div>
+                                        <button class="btn btn-sm btn-dark me-2" onclick="addToWishlist('kid4')">
+                                            <i class="far fa-heart"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-light" onclick="addToCart('kid4')">
+                                            <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-age="5-7" data-gender="girls">
+                        <div class="card card-custom product-card">
+                            <div class="product-label">Elegant</div>
+                            <div class="price-tag">$85</div>
+                            <img src="Girl's Elegant Dress Set.jpeg" 
+                                 class="card-img-top" 
+                                 alt="Girl's Elegant Dress Set">
+                            <div class="card-body">
+                                <h5 class="card-title">Girl's Elegant Dress Set</h5>
+                                <p class="card-text text-muted">Refined dress with delicate details for special occasions</p>
+                                <p><small><i class="fas fa-child me-1"></i> Age: 5-7 Years</small></p>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <span class="text-highlight">$85.00</span>
+                                    <div>
+                                        <button class="btn btn-sm btn-dark me-2" onclick="addToWishlist('kid5')">
+                                            <i class="far fa-heart"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-light" onclick="addToCart('kid5')">
+                                            <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-age="8-10" data-gender="all">
+                        <div class="card card-custom product-card">
+                            <div class="product-label">Winter Wear</div>
+                            <div class="price-tag">$85</div>
+                            <img src="Winter Jacket Set.jpeg" 
+                                 class="card-img-top" 
+                                 alt="Winter Jacket Set">
+                            <div class="card-body">
+                                <h5 class="card-title">Winter Jacket Set</h5>
+                                <p class="card-text text-muted">Warm and cozy for cold weather</p>
+                                <p><small><i class="fas fa-child me-1"></i> Age: 8-10 Years</small></p>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <span class="text-highlight">$85.00</span>
+                                    <div>
+                                        <button class="btn btn-sm btn-dark me-2" onclick="addToWishlist('kid6')">
+                                            <i class="far fa-heart"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-light" onclick="addToCart('kid6')">
+                                            <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-5">
+                    <div class="col-md-6">
+                        <div class="kids-info-box">
+                            <h3>Children's Size Guide</h3>
+                            <p>Finding the right size for your child is important. Use our guide below:</p>
+                            <div class="age-guide">
+                                <h5>Age-Based Sizing</h5>
+                                <table class="table table-dark table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Age</th>
+                                            <th>Height</th>
+                                            <th>Chest</th>
+                                            <th>Waist</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>2-3 Years</td><td>92-98 cm</td><td>54 cm</td><td>51 cm</td></tr>
+                                        <tr><td>4-5 Years</td><td>104-110 cm</td><td>57 cm</td><td>53 cm</td></tr>
+                                        <tr><td>6-7 Years</td><td>116-122 cm</td><td>60 cm</td><td>55 cm</td></tr>
+                                        <tr><td>8-9 Years</td><td>128-134 cm</td><td>64 cm</td><td>58 cm</td></tr>
+                                        <tr><td>10-12 Years</td><td>140-152 cm</td><td>68 cm</td><td>62 cm</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <a href="size_guide.html" class="btn btn-outline-light mt-3">View Detailed Size Guide</a>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="kids-info-box">
+                            <h3>Why Choose NØIR Kids?</h3>
+                            <p>Our children's collection is designed with both style and comfort in mind:</p>
+                            <ul>
+                                <li><strong>Soft Materials:</strong> Hypoallergenic fabrics for sensitive skin</li>
+                                <li><strong>Durable Construction:</strong> Made to withstand active play</li>
+                                <li><strong>Easy Care:</strong> Machine washable and quick-drying</li>
+                                <li><strong>Growth-Friendly:</strong> Adjustable features for growing kids</li>
+                                <li><strong>Safety First:</strong> No small parts or choking hazards</li>
+                            </ul>
+                            <div class="alert alert-dark mt-3">
+                                <h5><i class="fas fa-leaf me-2"></i>Eco-Friendly</h5>
+                                <p class="mb-0">All children's clothing is made from organic cotton and sustainable materials.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="alert alert-info bg-dark text-white">
+                            <h4><i class="fas fa-exclamation-triangle me-2"></i>Safety Notice</h4>
+                            <p class="mb-0">All our children's clothing meets international safety standards. We use non-toxic dyes, secure fastenings, and flame-resistant materials where appropriate.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="bg-black text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Children's Collection</h5>
+                    <p>Safe, comfortable, and stylish clothing for kids</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Parent Resources</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="size_guide.html" class="text-white">Size Guide</a></li>
+                        <li><a href="shipping.html" class="text-white">Shipping Info</a></li>
+                        <li><a href="faq.html" class="text-white">Parent FAQs</a></li>
+                        <li><a href="contact.html" class="text-white">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Special Offers</h5>
+                    <p>Subscribe for kids' collection updates and exclusive offers.</p>
+                    <div class="input-group">
+                        <input type="email" class="form-control bg-dark text-white" placeholder="Parent's email">
+                        <button class="btn btn-outline-light">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-white my-4">
+            <div class="text-center">
+                <p>&copy; 2026 NØIR. All rights reserved. | Designed with ❤️ for families</p>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let activeAge = 'all';
+        let activeGender = 'all';
+        document.querySelectorAll('.age-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.age-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                this.classList.add('active');
+                activeAge = this.dataset.age;
+                filterProducts();
+            });
+        });
+        document.querySelectorAll('.gender-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.gender-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                this.classList.add('active');
+                activeGender = this.dataset.gender;
+                filterProducts();
+            });
+        });
+        function filterProducts() {
+            const products = document.querySelectorAll('[data-age]');
+            let visibleCount = 0;
+            products.forEach(product => {
+                const productAge = product.dataset.age;
+                const productGender = product.dataset.gender;
+                const ageMatch = activeAge === 'all' || productAge === activeAge;
+                const genderMatch = activeGender === 'all' || productGender === activeGender;
+                if (ageMatch && genderMatch) {
+                    product.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+        }
+        function addToCart(productId) {
+            let cart = JSON.parse(localStorage.getItem('noirCart')) || [];
+            const products = {
+                'kid1': { id: 'kid1', name: "Boy's Formal Set", price: 80, category: "Children" },
+                'kid2': { id: 'kid2', name: "Girl's Party Dress", price: 90, category: "Children" },
+                'kid3': { id: 'kid3', name: "Unisex Casual Outfit", price: 70, category: "Children" },
+                'kid4': { id: 'kid4', name: "Teen Boy's Casual Set", price: 65, category: "Children" },
+                'kid5': { id: 'kid5', name: "Girl's Elegant Dress Set", price: 85, category: "Children" },
+                'kid6': { id: 'kid6', name: "Winter Jacket Set", price: 85, category: "Children" }
+            };
+            const product = products[productId];
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+            localStorage.setItem('noirCart', JSON.stringify(cart));
+            showToast(`${product.name} added to cart!`, 'success');
+        }
+        function addToWishlist(productId) {
+            let wishlist = JSON.parse(localStorage.getItem('noirWishlist')) || [];
+            if (!wishlist.includes(productId)) {
+                wishlist.push(productId);
+                localStorage.setItem('noirWishlist', JSON.stringify(wishlist));
+                const btn = event.target.closest('button');
+                btn.innerHTML = '<i class="fas fa-heart text-danger"></i>';
+                showToast('Added to wishlist!', 'success');
+            } else {
+                showToast('Already in wishlist', 'info');
+            }
+        }
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `alert alert-${type} alert-dismissible fade show position-fixed bottom-0 end-0 m-3`;
+            toast.style.zIndex = '9999';
+            toast.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+        document.addEventListener('DOMContentLoaded', function() {
+            filterProducts();
+        });
+    </script>
+</body>
+</html>

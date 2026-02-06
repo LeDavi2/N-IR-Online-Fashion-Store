@@ -1,0 +1,283 @@
+[file name]: calculator.html
+[file content begin]
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>NØIR - Calculator</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.2/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" type="text/css" href="styles.css">
+  <style>
+    .calculator {
+      max-width: 400px;
+      margin: 0 auto;
+      background: #333;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.1);
+    }
+    .calculator-display {
+      background: #222;
+      color: white;
+      font-size: 2rem;
+      text-align: right;
+      padding: 20px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+      min-height: 80px;
+      word-break: break-all;
+      overflow: hidden;
+    }
+    .calculator-buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .calculator-btn {
+      padding: 20px;
+      font-size: 1.2rem;
+      border: none;
+      background: #444;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .calculator-btn:hover {
+      background: #555;
+    }
+    .calculator-btn.operator {
+      background: #666;
+    }
+    .calculator-btn.equals {
+      background: #0066cc;
+      grid-column: span 2;
+    }
+    .calculator-btn.clear {
+      background: #cc3300;
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="index.html">NØIR</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="calculator.html">Calculator</a></li>
+        <li class="nav-item"><a class="nav-link" href="men.html">Men</a></li>
+        <li class="nav-item"><a class="nav-link" href="women.html">Women</a></li>
+        <li class="nav-item"><a class="nav-link" href="children.html">Children</a></li>
+        <li class="nav-item"><a class="nav-link" href="wishlist.html">Wishlist</a></li>
+        <li class="nav-item"><a class="nav-link" href="cart.html">Cart</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-5">
+  <h1 class="text-center">Simple Calculator</h1>
+  <p class="text-center">A demonstration of JavaScript functionality for the NØIR website</p>
+  
+  <div class="row justify-content-center mt-4">
+    <div class="col-md-6">
+      <div class="calculator">
+        <div class="calculator-display" id="display">0</div>
+        <div class="calculator-buttons">
+          <button class="calculator-btn clear" onclick="clearDisplay()">C</button>
+          <button class="calculator-btn clear" onclick="deleteLast()">⌫</button>
+          <button class="calculator-btn operator" onclick="appendOperator('/')">/</button>
+          <button class="calculator-btn operator" onclick="appendOperator('*')">×</button>
+          
+          <button class="calculator-btn" onclick="appendNumber('7')">7</button>
+          <button class="calculator-btn" onclick="appendNumber('8')">8</button>
+          <button class="calculator-btn" onclick="appendNumber('9')">9</button>
+          <button class="calculator-btn operator" onclick="appendOperator('-')">-</button>
+          
+          <button class="calculator-btn" onclick="appendNumber('4')">4</button>
+          <button class="calculator-btn" onclick="appendNumber('5')">5</button>
+          <button class="calculator-btn" onclick="appendNumber('6')">6</button>
+          <button class="calculator-btn operator" onclick="appendOperator('+')">+</button>
+          
+          <button class="calculator-btn" onclick="appendNumber('1')">1</button>
+          <button class="calculator-btn" onclick="appendNumber('2')">2</button>
+          <button class="calculator-btn" onclick="appendNumber('3')">3</button>
+          <button class="calculator-btn equals" onclick="calculateResult()">=</button>
+          
+          <button class="calculator-btn" onclick="appendNumber('0')" style="grid-column: span 2;">0</button>
+          <button class="calculator-btn" onclick="appendDecimal()">.</button>
+        </div>
+      </div>
+      
+      <div class="mt-4">
+        <h4>HTML Requirements Demonstration:</h4>
+        <div class="row mt-3">
+          <div class="col-md-6">
+            <h5>Ordered List (ol):</h5>
+            <ol class="bg-dark p-3 rounded">
+              <li>Enter first number</li>
+              <li>Select operator</li>
+              <li>Enter second number</li>
+              <li>Press equals</li>
+            </ol>
+          </div>
+          <div class="col-md-6">
+            <h5>Unordered List (ul) with nested list:</h5>
+            <ul class="bg-dark p-3 rounded">
+              <li>Basic Operations
+                <ul>
+                  <li>Addition (+)</li>
+                  <li>Subtraction (-)</li>
+                  <li>Multiplication (×)</li>
+                  <li>Division (/)</li>
+                </ul>
+              </li>
+              <li>Clear Functions</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="mt-4">
+        <h4>Table with rowspan/colspan:</h4>
+        <table class="table table-bordered text-white">
+          <thead class="bg-secondary">
+            <tr>
+              <th rowspan="2">Operation</th>
+              <th colspan="2">Examples</th>
+              <th rowspan="2">Result</th>
+            </tr>
+            <tr>
+              <th>Input 1</th>
+              <th>Input 2</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Addition</td>
+              <td>10</td>
+              <td>5</td>
+              <td>15</td>
+            </tr>
+            <tr>
+              <td>Multiplication</td>
+              <td>7</td>
+              <td>8</td>
+              <td>56</td>
+            </tr>
+            <tr>
+              <td>Division</td>
+              <td>100</td>
+              <td>4</td>
+              <td>25</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="bg-dark text-center text-white p-3 mt-5">
+  <p>&copy; 2026 NØIR. All rights reserved.</p>
+</footer>
+
+<script>
+let display = document.getElementById('display');
+let currentInput = '0';
+let previousInput = '';
+let operator = '';
+let shouldResetScreen = false;
+
+function updateDisplay() {
+  display.textContent = currentInput;
+}
+
+function appendNumber(number) {
+  if (currentInput === '0' || shouldResetScreen) {
+    currentInput = number;
+    shouldResetScreen = false;
+  } else {
+    currentInput += number;
+  }
+  updateDisplay();
+}
+
+function appendDecimal() {
+  if (shouldResetScreen) {
+    currentInput = '0.';
+    shouldResetScreen = false;
+  } else if (!currentInput.includes('.')) {
+    currentInput += '.';
+  }
+  updateDisplay();
+}
+
+function appendOperator(op) {
+  if (operator !== '') {
+    calculateResult();
+  }
+  previousInput = currentInput;
+  operator = op;
+  shouldResetScreen = true;
+}
+
+function calculateResult() {
+  let computation;
+  const prev = parseFloat(previousInput);
+  const current = parseFloat(currentInput);
+  
+  if (isNaN(prev) || isNaN(current)) return;
+  
+  switch (operator) {
+    case '+':
+      computation = prev + current;
+      break;
+    case '-':
+      computation = prev - current;
+      break;
+    case '*':
+      computation = prev * current;
+      break;
+    case '/':
+      computation = prev / current;
+      break;
+    default:
+      return;
+  }
+  
+  currentInput = computation.toString();
+  operator = '';
+  previousInput = '';
+  updateDisplay();
+}
+
+function clearDisplay() {
+  currentInput = '0';
+  previousInput = '';
+  operator = '';
+  updateDisplay();
+}
+
+function deleteLast() {
+  if (currentInput.length === 1) {
+    currentInput = '0';
+  } else {
+    currentInput = currentInput.slice(0, -1);
+  }
+  updateDisplay();
+}
+
+// Initialize
+updateDisplay();
+</script>
+</body>
+</html>
+[file content end]
